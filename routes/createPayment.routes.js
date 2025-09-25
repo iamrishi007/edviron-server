@@ -1,9 +1,12 @@
-const router = require("express").Router()
-const auth = require("../middlewares/auth.middleware")
-const asyncHandler = require("../middlewares/asyncHandler")
-const paymentCtrl = require("../controllers/payment.controller")
+const router = require("express").Router();
+const auth = require("../middlewares/auth.middleware");
+const asyncHandler = require("../middlewares/asyncHandler");
+const paymentCtrl = require("../controllers/payment.controller");
 
-router.post("/create-payment", auth, asyncHandler(paymentCtrl.createCollect))
-router.get("/payments/status/:collect_request_id", auth, asyncHandler(paymentCtrl.getPaymentStatus));
+// Both admin and user can create payments
+router.post("/create-payment", auth, asyncHandler(paymentCtrl.createCollect));
 
-module.exports = router
+// Get payment status
+router.get("/status/:collect_request_id", auth, asyncHandler(paymentCtrl.getPaymentStatus));
+
+module.exports = router;

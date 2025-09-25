@@ -1,15 +1,10 @@
-// middlewares/ownSchool.middleware.js
+// Users can only access their own school
 module.exports = (req, res, next) => {
-  const { role, school_id } = req.user;     // comes from auth.middleware
+  const { role, school_id } = req.user;
   const requestedSchoolId = req.params.schoolId;
 
-  // Admins can always view
   if (role === "admin") return next();
-
-  // Users can view only their own school
-  if (role === "user" && school_id === requestedSchoolId) {
-    return next();
-  }
+  if (school_id === requestedSchoolId) return next();
 
   return res.status(403).json({ message: "Forbidden: cannot view other schools' transactions" });
 };
